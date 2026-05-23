@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanapat Jong-udomsub — Nee&Sons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0a1628;
+      --deep: #0d1f3c;
+      --teal: #0e7c7b;
+      --teal-light: #1aA09f;
+      --gold: #c9a84c;
+      --gold-light: #e8c96b;
+      --cream: #f5f0e8;
+      --muted: rgba(245,240,232,0.55);
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--navy);
+      font-family: 'Jost', sans-serif;
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0;
+      position: relative;
+    }
+
+    /* Ocean background waves */
+    .ocean-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .wave-layer {
+      position: absolute;
+      width: 200%;
+      bottom: 0;
+      animation: waveMove 12s linear infinite;
+    }
+    .wave-layer:nth-child(2) { animation-duration: 18s; animation-direction: reverse; opacity: 0.4; bottom: 20px; }
+    .wave-layer:nth-child(3) { animation-duration: 22s; opacity: 0.2; bottom: -10px; }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Floating bubbles */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(14,124,123,0.15);
+      border: 0.5px solid rgba(14,124,123,0.3);
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Main card container */
+    .card-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 0 0 60px;
+    }
+
+    /* Hero banner */
+    .hero {
+      width: 100%;
+      background: var(--deep);
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding: 48px 32px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      top: 0; right: -20px;
+      opacity: 0.06;
+    }
+
+    .company-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.12);
+      border: 0.5px solid rgba(201,168,76,0.4);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .company-tag-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 6px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .name em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .role {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+      animation: fadeUp 0.6s 0.15s ease both;
+    }
+
+    .company {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--teal-light);
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fish SVG illustration */
+    .fish-scene {
+      width: 100%;
+      padding: 0 32px;
+      margin-top: -1px;
+      background: linear-gradient(to bottom, var(--deep), #0a1e38);
+      display: flex;
+      justify-content: center;
+      padding-top: 8px;
+      padding-bottom: 0;
+    }
+
+    .fish-svg {
+      animation: fishSwim 6s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px rgba(14,124,123,0.4));
+    }
+    @keyframes fishSwim {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    /* Contact section */
+    .contact-section {
+      padding: 28px 24px 0;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: rgba(201,168,76,0.3);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.03);
+      border: 0.5px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: var(--cream);
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .contact-item:hover {
+      background: rgba(14,124,123,0.12);
+      border-color: rgba(14,124,123,0.4);
+      transform: translateX(3px);
+    }
+
+    .contact-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: rgba(14,124,123,0.2);
+      border: 0.5px solid rgba(14,124,123,0.35);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon svg { width: 16px; height: 16px; stroke: var(--teal-light); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .contact-label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .contact-value {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--cream);
+    }
+
+    /* Social links */
+    .social-section {
+      padding: 24px 24px 0;
+      animation: fadeUp 0.6s 0.5s ease both;
+    }
+
+    .linkedin-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px;
+      background: rgba(10,102,194,0.15);
+      border: 0.5px solid rgba(10,102,194,0.4);
+      border-radius: 12px;
+      color: #7ab3e8;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .linkedin-btn:hover {
+      background: rgba(10,102,194,0.28);
+      border-color: rgba(10,102,194,0.7);
+    }
+    .linkedin-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* Save contact button */
+    .save-section {
+      padding: 16px 24px 0;
+      animation: fadeUp 0.6s 0.6s ease both;
+    }
+
+    .save-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--teal) 0%, #0a5c5c 100%);
+      border: none;
+      border-radius: 14px;
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .save-btn:hover { opacity: 0.88; transform: scale(0.99); }
+    .save-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Footer */
+    .card-footer {
+      padding: 28px 24px 0;
+      text-align: center;
+      animation: fadeUp 0.6s 0.7s ease both;
+    }
+    .card-footer p {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.2);
+    }
+
+    /* Gold divider fish */
+    .divider-fish {
+      text-align: center;
+      padding: 20px 0 0;
+      opacity: 0.4;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Ocean animated background -->
+  <div class="ocean-bg">
+    <!-- Bubbles -->
+    <div class="bubble" style="width:8px;height:8px;left:10%;bottom:0;animation-duration:8s;animation-delay:0s"></div>
+    <div class="bubble" style="width:5px;height:5px;left:25%;bottom:0;animation-duration:11s;animation-delay:2s"></div>
+    <div class="bubble" style="width:10px;height:10px;left:50%;bottom:0;animation-duration:9s;animation-delay:4s"></div>
+    <div class="bubble" style="width:6px;height:6px;left:70%;bottom:0;animation-duration:13s;animation-delay:1s"></div>
+    <div class="bubble" style="width:4px;height:4px;left:85%;bottom:0;animation-duration:7s;animation-delay:3s"></div>
+    <div class="bubble" style="width:9px;height:9px;left:38%;bottom:0;animation-duration:10s;animation-delay:5s"></div>
+
+    <!-- Wave SVGs -->
+    <svg class="wave-layer" viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:80px">
+      <path d="M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z" fill="rgba(14,124,123,0.15)"/>
+    </svg>
+    <svg class="wave-layer" viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:100px">
+      <path d="M0,40 C360,90 720,10 1080,50 C1260,70 1380,30 1440,40 L1440,120 L0,120 Z" fill="rgba(10,94,92,0.12)"/>
+    </svg>
+    <svg class="wave-layer" viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:60px">
+      <path d="M0,30 C200,70 400,10 600,50 C800,90 1000,20 1200,55 C1320,75 1400,35 1440,30 L1440,120 L0,120 Z" fill="rgba(8,70,68,0.18)"/>
+    </svg>
+  </div>
+
+  <div class="card-wrapper">
+
+    <!-- Hero -->
+    <div class="hero">
+      <!-- Background scale pattern -->
+      <svg class="hero-pattern" width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="110" cy="110" r="100" stroke="#c9a84c" stroke-width="0.5"/>
+        <circle cx="110" cy="110" r="75" stroke="#c9a84c" stroke-width="0.5"/>
+        <circle cx="110" cy="110" r="50" stroke="#c9a84c" stroke-width="0.5"/>
+        <circle cx="110" cy="110" r="25" stroke="#c9a84c" stroke-width="0.5"/>
+        <line x1="10" y1="110" x2="210" y2="110" stroke="#c9a84c" stroke-width="0.3"/>
+        <line x1="110" y1="10" x2="110" y2="210" stroke="#c9a84c" stroke-width="0.3"/>
+        <line x1="39" y1="39" x2="181" y2="181" stroke="#c9a84c" stroke-width="0.3"/>
+        <line x1="181" y1="39" x2="39" y2="181" stroke="#c9a84c" stroke-width="0.3"/>
+      </svg>
+
+      <div class="company-tag">
+        <span class="company-tag-dot"></span>
+        Food Import &amp; Export
+      </div>
+      <h1 class="name">Thanapat<br><em>Jong-udomsub</em></h1>
+      <p class="role">Technical Director</p>
+      <p class="company">Nee &amp; Sons Limited</p>
+    </div>
+
+    <!-- Fish illustration -->
+    <div class="fish-scene">
+      <svg class="fish-svg" width="320" height="140" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Water surface shimmer -->
+        <ellipse cx="160" cy="12" rx="140" ry="6" fill="rgba(14,124,123,0.15)"/>
+
+        <!-- Big decorative fish (right-facing) -->
+        <g transform="translate(30, 30)">
+          <!-- Body -->
+          <ellipse cx="110" cy="45" rx="72" ry="30" fill="#0e7c7b" opacity="0.9"/>
+          <!-- Belly lighter -->
+          <ellipse cx="115" cy="52" rx="55" ry="18" fill="#1aA09f" opacity="0.5"/>
+          <!-- Tail fin -->
+          <path d="M42,45 L10,20 L10,70 Z" fill="#0a5c5c"/>
+          <!-- Tail highlight -->
+          <path d="M42,45 L10,20 L26,45 Z" fill="#0e7c7b" opacity="0.6"/>
+          <!-- Dorsal fin -->
+          <path d="M100,15 C110,5 130,2 140,15 L130,15 Z" fill="#0a5c5c"/>
+          <!-- Pectoral fin -->
+          <path d="M120,50 C130,60 135,72 120,68 Z" fill="#0a5c5c" opacity="0.7"/>
+          <!-- Eye -->
+          <circle cx="165" cy="38" r="8" fill="#0d1f3c"/>
+          <circle cx="165" cy="38" r="5" fill="white" opacity="0.9"/>
+          <circle cx="167" cy="36" r="2" fill="#0d1f3c"/>
+          <circle cx="168" cy="35" r="1" fill="white"/>
+          <!-- Mouth -->
+          <path d="M178,45 Q183,48 178,51" stroke="#0d1f3c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Scales pattern -->
+          <path d="M130,30 Q140,25 150,30" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+          <path d="M120,35 Q130,30 140,35" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+          <path d="M110,38 Q120,33 130,38" stroke="rgba(255,255,255,0.2)" stroke-width="1" fill="none"/>
+          <path d="M135,40 Q145,35 155,40" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="none"/>
+          <path d="M125,45 Q135,40 145,45" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="none"/>
+          <!-- Gold accent fin tip -->
+          <path d="M100,15 C110,5 125,4 132,15" stroke="#c9a84c" stroke-width="1" fill="none" opacity="0.7"/>
+        </g>
+
+        <!-- Small fish left (swimming opposite) -->
+        <g transform="translate(8, 75) scale(-0.55, 0.55)">
+          <ellipse cx="60" cy="30" rx="48" ry="20" fill="#c9a84c" opacity="0.7"/>
+          <ellipse cx="64" cy="35" rx="35" ry="12" fill="#e8c96b" opacity="0.4"/>
+          <path d="M16,30 L0,14 L0,46 Z" fill="#a07830" opacity="0.8"/>
+          <circle cx="100" cy="25" r="6" fill="#0d1f3c"/>
+          <circle cx="100" cy="25" r="3.5" fill="white" opacity="0.9"/>
+          <circle cx="101" cy="24" r="1.5" fill="#0d1f3c"/>
+          <path d="M108,30 Q111,32 108,34" stroke="#0d1f3c" stroke-width="1" fill="none"/>
+        </g>
+
+        <!-- Tiny fish top right -->
+        <g transform="translate(240, 15) scale(0.4, 0.4)">
+          <ellipse cx="60" cy="30" rx="48" ry="20" fill="#0e7c7b" opacity="0.6"/>
+          <path d="M16,30 L0,14 L0,46 Z" fill="#0a5c5c" opacity="0.8"/>
+          <circle cx="100" cy="25" r="6" fill="#0d1f3c"/>
+          <circle cx="100" cy="25" r="3.5" fill="white" opacity="0.9"/>
+        </g>
+
+        <!-- Seaweed left -->
+        <path d="M15,140 C15,120 25,115 18,100 C11,85 22,80 18,65" stroke="#0e7c7b" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+        <path d="M18,100 C25,95 30,100 28,108" stroke="#0e7c7b" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+        <path d="M22,80 C16,75 13,80 16,88" stroke="#0e7c7b" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+
+        <!-- Seaweed right -->
+        <path d="M300,140 C300,118 288,114 294,99 C300,84 289,80 294,64" stroke="#1aA09f" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+        <path d="M294,99 C287,93 283,99 285,107" stroke="#1aA09f" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.35"/>
+
+        <!-- Bubbles -->
+        <circle cx="185" cy="25" r="3" stroke="rgba(245,240,232,0.3)" stroke-width="0.8" fill="none"/>
+        <circle cx="195" cy="15" r="2" stroke="rgba(245,240,232,0.25)" stroke-width="0.8" fill="none"/>
+        <circle cx="178" cy="18" r="1.5" stroke="rgba(245,240,232,0.2)" stroke-width="0.8" fill="none"/>
+
+        <!-- Gold shimmer dots on water -->
+        <circle cx="80" cy="10" r="1.5" fill="#c9a84c" opacity="0.4"/>
+        <circle cx="160" cy="7" r="2" fill="#c9a84c" opacity="0.3"/>
+        <circle cx="240" cy="11" r="1.5" fill="#c9a84c" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <!-- Contact info -->
+    <div class="contact-section">
+      <p class="section-label">Contact</p>
+
+      <a class="contact-item" href="tel:+66865640978">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.0 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Phone</p>
+          <p class="contact-value">+66 86 564 0978</p>
+        </div>
+      </a>
+
+      <a class="contact-item" href="mailto:t.jongudomsub@gmail.com">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-value">t.jongudomsub@gmail.com</p>
+        </div>
+      </a>
+    </div>
+
+    <!-- LinkedIn -->
+    <div class="social-section">
+      <p class="section-label">Connect</p>
+      <a class="linkedin-btn" href="https://www.linkedin.com/in/thanapat-jong-udomsub-8261a2240/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+        View LinkedIn Profile
+      </a>
+    </div>
+
+    <!-- Save contact -->
+    <div class="save-section">
+      <a class="save-btn" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0AVERSION%3A3.0%0AFN%3AThanapat%20Jong-udomsub%0AN%3AJong-udomsub%3BThanapat%0AORG%3ANee%20%26%20Sons%20Limited%0ATITLE%3ATechnical%20Director%0ATEL%3BTYPE%3DCELL%3A%2B66865640978%0AEMAIL%3At.jongudomsub%40gmail.com%0AURL%3Ahttps%3A%2F%2Fwww.linkedin.com%2Fin%2Fthanapat-jong-udomsub-8261a2240%2F%0AEND%3AVCARD" download="Thanapat_Jong-udomsub.vcf">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Save to Contacts
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer">
+      <div class="divider-fish">
+        <svg width="60" height="20" viewBox="0 0 60 20" fill="none">
+          <ellipse cx="30" cy="10" rx="20" ry="7" fill="#c9a84c" opacity="0.5"/>
+          <path d="M12,10 L2,4 L2,16 Z" fill="#c9a84c" opacity="0.4"/>
+          <circle cx="46" cy="8" r="2.5" fill="#0d1f3c" opacity="0.8"/>
+          <circle cx="46" cy="8" r="1.5" fill="white" opacity="0.6"/>
+          <line x1="28" y1="4" x2="24" y2="2" stroke="#c9a84c" opacity="0.3" stroke-width="0.8"/>
+          <line x1="33" y1="3" x2="30" y2="1" stroke="#c9a84c" opacity="0.3" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <p style="margin-top:8px">Nee &amp; Sons Limited &nbsp;·&nbsp; Food Import &amp; Export</p>
+    </div>
+
+  </div>
+
+</body>
+</html>
